@@ -214,5 +214,14 @@
   "origin": "各地",
   "trend": null,
   "unit_kg": 1.5
+ },
+ "2026-12-08": {
+  "high": 4320,
+  "high_per_kg": 2880,
+  "low": null,
+  "mid": null,
+  "origin": "各地",
+  "trend": "#",
+  "unit_kg": 1.5
  }
 }
