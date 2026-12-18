@@ -585,5 +585,15 @@
    "trend": "up",
    "unit_kg": 1.5
   }
+ ],
+ "2026-12-18": [
+  {
+   "origin": "高知県",
+   "price": 7560,
+   "price_per_kg": 5040,
+   "spec": "DB丸2L",
+   "trend": "up",
+   "unit_kg": 1.5
+  }
  ]
 }
