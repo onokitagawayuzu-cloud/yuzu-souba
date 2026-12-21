@@ -1088,5 +1088,15 @@
   "mid": null,
   "origin": "高知",
   "unit_kg": 1.5
+ },
+ "2026-12-21": {
+  "grade": "2L",
+  "high": 4320,
+  "high_per_kg": 2880,
+  "low": 3780,
+  "low_per_kg": 2520,
+  "mid": null,
+  "origin": "高知",
+  "unit_kg": 1.5
  }
 }
