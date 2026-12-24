@@ -11941,5 +11941,107 @@
    ],
    "total_kg": 13070
   }
+ },
+ "2026-12-24": {
+  "honjo": {
+   "origins": [
+    {
+     "aitai": {
+      "high": null,
+      "low": null,
+      "mid": null
+     },
+     "avg": 1428,
+     "name": "徳島県",
+     "qty": 504,
+     "seri": {
+      "high": 2376,
+      "low": 1080,
+      "mid": 2160
+     }
+    },
+    {
+     "aitai": {
+      "high": null,
+      "low": null,
+      "mid": null
+     },
+     "avg": 118,
+     "name": "愛媛県",
+     "qty": 9578,
+     "seri": {
+      "high": 130,
+      "low": 108,
+      "mid": null
+     }
+    },
+    {
+     "aitai": {
+      "high": null,
+      "low": null,
+      "mid": null
+     },
+     "avg": 108,
+     "name": "高知県",
+     "qty": 102,
+     "seri": {
+      "high": null,
+      "low": null,
+      "mid": 108
+     }
+    }
+   ],
+   "total_kg": 10184
+  },
+  "tobu": {
+   "origins": [
+    {
+     "aitai": {
+      "high": null,
+      "low": null,
+      "mid": null
+     },
+     "avg": 432,
+     "name": "和歌山県",
+     "qty": 7,
+     "seri": {
+      "high": null,
+      "low": null,
+      "mid": 432
+     }
+    },
+    {
+     "aitai": {
+      "high": 238,
+      "low": 216,
+      "mid": null
+     },
+     "avg": 237,
+     "name": "徳島県",
+     "qty": 3793,
+     "seri": {
+      "high": null,
+      "low": null,
+      "mid": null
+     }
+    },
+    {
+     "aitai": {
+      "high": null,
+      "low": null,
+      "mid": 3240
+     },
+     "avg": 3240,
+     "name": "高知県",
+     "qty": 8,
+     "seri": {
+      "high": null,
+      "low": null,
+      "mid": null
+     }
+    }
+   ],
+   "total_kg": 3807
+  }
  }
 }
