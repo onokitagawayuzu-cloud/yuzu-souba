@@ -165,7 +165,7 @@
       const m = daily[dDates[i]].honjo;
       if (!m) continue;
       let q = 0, a = 0;
-      m.origins.forEach((o) => { if (o.qty && o.avg) { q += o.qty; a += o.qty * o.avg; } });
+      m.origins.forEach((o) => { if (o.qty && o.avg_per_kg) { q += o.qty; a += o.qty * o.avg_per_kg; } });
       if (q) {
         tiles.push(tile("大阪・本場の実勢平均", fmt(a / q), "円/kg",
           dDates[i].slice(5).replace("-", "/") + " / " + fmt(m.total_kg) + "kg"));
@@ -207,7 +207,7 @@
       if (!m) return null;
       let q = 0, a = 0;
       m.origins.forEach((o) => {
-        if (o.qty != null && o.avg != null) { q += o.qty; a += o.qty * o.avg; }
+        if (o.qty != null && o.avg_per_kg != null) { q += o.qty; a += o.qty * o.avg_per_kg; }
       });
       return q ? a / q : null;
     };
@@ -223,6 +223,14 @@
     });
     renderLegend(document.getElementById("legend-daily"), series);
 
+    // 単位が分からず1kgあたりに直せない産地がある日(線と平均に入れない)
+    const noUnit = dates.flatMap((d) => OSAKA_MKTS
+      .filter((mk) => daily[d][mk.key] && daily[d][mk.key].origins.some((o) => !o.unit_kg))
+      .map((mk) => d + " " + mk.label));
+    document.getElementById("note-no-unit").textContent = noUnit.length
+      ? "単位が分からず1kgあたりに直せない産地がある日(その産地は線と平均に入れていません): " + noUnit.join("、")
+      : "";
+
     // 直近テーブル(新しい順に15日分)
     const rows = [];
     dates.slice(-15).reverse().forEach((d) => {
@@ -233,14 +241,15 @@
           rows.push(
             `<tr><td>${i === 0 ? d + " " + mk.label : ""}</td>` +
             `<td>${o.name}</td><td>${fmt(o.qty)} kg</td>` +
-            `<td>${fmt(o.seri && o.seri.high)}</td><td>${fmt(o.aitai && o.aitai.high)}</td>` +
-            `<td><b>${fmt(o.avg)}</b></td></tr>`
+            `<td>${fmt(o.seri_per_kg && o.seri_per_kg.high)}</td><td>${fmt(o.aitai_per_kg && o.aitai_per_kg.high)}</td>` +
+            `<td><b>${fmt(o.avg_per_kg)}</b></td>` +
+            `<td>${fmt(o.avg)}円/${o.unit_kg ? o.unit_kg + "kg" : "単位不明"}</td></tr>`
           );
         });
       });
     });
     document.getElementById("table-daily").innerHTML =
-      `<tr><th>日付・市場</th><th>産地</th><th>数量</th><th>せり高値</th><th>相対高値</th><th>平均(円/kg)</th></tr>` +
+      `<tr><th>日付・市場</th><th>産地</th><th>数量</th><th>せり高値<br>(円/kg)</th><th>相対高値<br>(円/kg)</th><th>平均<br>(円/kg)</th><th>元の平均<br>(日報のまま)</th></tr>` +
       rows.join("");
   })();
 
@@ -507,7 +516,7 @@
         const mkt = daily[d].honjo || daily[d].tobu;
         let q = 0, a = 0;
         (mkt ? mkt.origins : []).forEach((o) => {
-          if (o.qty && o.avg) { q += o.qty; a += o.qty * o.avg; }
+          if (o.qty && o.avg_per_kg) { q += o.qty; a += o.qty * o.avg_per_kg; }
         });
         if (q) {
           const p = a / q;

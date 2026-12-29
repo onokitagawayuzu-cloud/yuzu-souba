@@ -25,9 +25,12 @@
   <section id="tab-daily" class="panel active">
     <div class="card">
       <h2>大阪市場 日別平均単価(実勢) <span class="unit">(円/kg)</span></h2>
-      <p class="note">大阪市中央卸売市場(本場・東部)の産地別データを数量で重みづけした実際の取引平均。いまの時期はハウス栽培の青ゆずが中心です。</p>
+      <p class="note">大阪市中央卸売市場(本場・東部)の産地別データを数量で重みづけした実際の取引平均。いまの時期はハウス栽培の青ゆずが中心です。
+      日報の値段は産地と日によって単位(0.05kg〜10kg)が違うので、1kgあたりに直しています。
+      いちばん新しい日は途中の集計のことがあり、あとで自動で入れ替わります。</p>
       <div id="chart-daily" class="chart"></div>
       <div id="legend-daily" class="legend"></div>
+      <p class="note" id="note-no-unit"></p>
     </div>
     <div class="card">
       <h2>東京の卸3社 相場表(建値) <span class="unit">(円/kg換算)</span></h2>
