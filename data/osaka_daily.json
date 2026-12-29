@@ -21433,5 +21433,39 @@
    ],
    "total_kg": 91
   }
+ },
+ "2026-12-29": {
+  "tobu": {
+   "origins": [
+    {
+     "aitai": {
+      "high": 890,
+      "low": 667,
+      "mid": null
+     },
+     "aitai_per_kg": {
+      "high": 890,
+      "low": 667,
+      "mid": null
+     },
+     "avg": 807,
+     "avg_per_kg": 807,
+     "name": "徳島県",
+     "qty": 20,
+     "seri": {
+      "high": null,
+      "low": null,
+      "mid": null
+     },
+     "seri_per_kg": {
+      "high": null,
+      "low": null,
+      "mid": null
+     },
+     "unit_kg": 1
+    }
+   ],
+   "total_kg": 20
+  }
  }
 }
